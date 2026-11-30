@@ -1,11 +1,11 @@
 ---
 name: build-slab-models
-description: Build and validate clean slabs from accepted optimized bulk, preserving termination and cell provenance.
+description: Build and validate clean slabs from an optimized bulk structure, preserving termination and cell provenance.
 ---
 
 # Build clean slabs
 
-Read `SKILL/modeling/workflow.md`. Use the local slabuilder geometry engine
+Use the local slabuilder geometry engine
 (bulk/slab/gas only; adsorption belongs to the dedicated placement skills):
 
 ```bash
@@ -14,13 +14,11 @@ mamba run -n modeling python scripts/build_slab_model.py \
 ```
 
 Use `--help` for sizing/backend options. This step neither fetches bulk nor
-runs optimization or adsorption. Input must be the accepted optimized bulk
-from the recipe. Carry unresolved bulk candidates separately, with unique
-source-id filename stems, rather than silently selecting one.
+runs optimization or adsorption. Supply the optimized bulk structure. For multiple unresolved bulk candidates,
+use separate inputs with unique source-ID filename stems.
 
 Defaults: auto geometry backend, 70 target atoms, 7.5 Å lateral size, 8 Å
-material thickness, 15 Å vacuum, 120-atom limit. Recipe-authorized requirements
-may override sizing. Fix the bottom 48% of material thickness (fractional c,
+material thickness, 15 Å vacuum, 120-atom limit. Use the task's sizing requirements when supplied. Fix the bottom 48% of material thickness (fractional c,
 independent of vacuum); `--fix-layers` overrides `--fix-ratio`.
 Prefer compact, near-square cells; check actual backend geometry, not just
 the estimator. These geometry backends are not calculation backends.
@@ -28,8 +26,8 @@ the estimator. These geometry backends are not calculation backends.
 For polar/multicomponent or chemically ambiguous surfaces, enumerate with
 `--all-terminations` and inspect termination_summary.json. Recommendations
 favor nonpolar/dipole-safe, symmetric, stoichiometric slabs; they are safety
-triage, not energy rankings. Return unresolved candidates to recipe-backed
-screening. Omitted `--termination` uses the recommendation, not index zero.
+triage. Report unresolved candidates for separate energy screening. Omitting
+`--termination` uses the recommendation.
 Use `--termination N` only for a justified override and inspect selection
 warnings. Nonstoichiometric compositions require `--allow-nonstoichiometric`.
 

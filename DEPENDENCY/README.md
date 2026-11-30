@@ -22,14 +22,8 @@ Existing installations and historical project outputs are never removed here.
 
 UMA and AdsorbDiff remain machine-specific: review their runtime contracts
 before installing CUDA packages or obtaining model weights. No scheduler is
-required for direct UMA execution. Automatic paper download uses stdlib;
-search services are separate optional runtime dependencies.
+required for direct UMA execution.
 
 Credentials live in `.env`; checks report presence, never values. Do not print
 credentials or copy them into reports. No environment-wide check is a mandatory
 gate for otherwise independent work.
-
-The legacy handoff, non-deterministic profile, status/event and saved runtime-plan
-commands are retired. Use scoped check/install/smoke directly. Their sources are
-recoverable from `project/mesa_refactor/pre_closure_C_20261011.tar.gz`; existing
-initialization reports and installed runtimes remain untouched.

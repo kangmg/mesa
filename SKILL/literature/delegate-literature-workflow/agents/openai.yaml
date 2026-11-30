@@ -1,4 +1,0 @@
-interface:
-  display_name: "Delegate Literature Workflow"
-  short_description: "Coordinate independent literature workers in parallel"
-  default_prompt: "Use $delegate-literature-workflow to maximize useful parallel search and extraction with automatic downloads and unique output ownership."

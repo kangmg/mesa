@@ -1,7 +1,7 @@
 # Team handoff
 
-This is a source-only snapshot of MESA lightweight (2026-10-13).
-Read `workflow.md` and `AGENTS.md` before research.
+This is the tool-only ablation of the MESA Lightweight source snapshot (2026-10-13).
+See `AGENTS.md` for repository guidance.
 
 Included: current skills, source code, tests, runtime specifications, installation
 tools, templates and required packaged assets. Historical project results,
@@ -21,8 +21,8 @@ documentation do not mean those files are bundled.
    access/weights with your own account. CUDA dependencies must match your machine.
 4. Preview skill registration with `bash DEPENDENCY/sync_codex_skills.sh`;
    add `--apply` when ready to register this copy in your own Codex environment.
-5. Start a new project under `project/<name>/` with its source paper and profile.
-   Setup alone does not launch research.
+5. Provide the task and available inputs. Save outputs under `project/<name>/`
+   unless the task specifies another location.
 
 Installed-runtime and GPU execution have not been tested on recipients' machines.
 Tests requiring historical project archives will be unavailable in this snapshot.

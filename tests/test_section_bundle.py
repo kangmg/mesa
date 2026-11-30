@@ -33,7 +33,7 @@ class BundleTest(unittest.TestCase):
             z.writestr("word/media/figure.bin", b"preserved")
         akc = {"title": {"text": "Title"}, "abstract": {"text": "Abstract"},
                "keywords": ["one", "two"], "conclusion": {"paragraphs": ["First.", "Second."]}}
-        self.bundle = writer.section_bundle("S1", self.template, akc)
+        self.bundle = writer.section_bundle(self.template, akc)
         self.source = self.root / "sections.json"
         self.source.write_text(json.dumps({"section_bundle": self.bundle}))
 
@@ -68,9 +68,9 @@ class BundleTest(unittest.TestCase):
         self.assertEqual(output.read_bytes(), b"previous")
 
     def test_writer_default_is_one_bundle(self):
-        out = self.root / "writer"
+        out = self.root / "abstract-and-conclusion"
         result = subprocess.run([sys.executable, str(WRITER), "--manuscript-docx", str(self.template),
-            "--outdir", str(out), "--no-llm"], capture_output=True, text=True)
+            "--no-llm"], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual([p.name for p in out.iterdir()], ["title_abstract_keywords_conclusion_text.json"])
         payload = json.loads(next(out.iterdir()).read_text())
@@ -95,8 +95,8 @@ class BundleTest(unittest.TestCase):
         with zipfile.ZipFile(self.template, "w") as z:
             z.writestr("word/document.xml", xml)
             z.writestr("[Content_Types].xml", '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>')
-        out = self.root / "si"
-        payload = si.run(argparse.Namespace(manuscript_docx=str(self.template), strategy_id="S1", outdir=str(out)))
+        out = self.root / "supporting-information"
+        payload = si.run(argparse.Namespace(manuscript_docx=str(self.template), outdir=""))
         self.assertEqual(len(payload["section_bundle"]), 5)
         self.assertEqual(len(list(out.iterdir())), 1)
         final = self.root / "si.docx"
@@ -111,6 +111,6 @@ class BundleTest(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("si_missing_test", ROOT / "SKILL/manuscript/si/write-supporting-information/scripts/write_supporting_information.py")
         si = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(si)
-        payload = si.run(argparse.Namespace(manuscript_docx=str(self.template), strategy_id="S1", outdir=str(self.root / "si")))
+        payload = si.run(argparse.Namespace(manuscript_docx=str(self.template), outdir=str(self.root / "si")))
         self.assertEqual(payload["missing_details"], ["dft_calculation_details"])
         self.assertNotIn("dft_calculation_details", payload["section_bundle"])

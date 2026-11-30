@@ -27,14 +27,6 @@ LOCAL_BIN = REPO_ROOT / "DEPENDENCY" / "bin"
 MAMBA_ROOT_PREFIX = REPO_ROOT / "DEPENDENCY" / ".micromamba"
 LOCAL_MICROMAMBA = LOCAL_BIN / ("micromamba.exe" if platform.system() == "Windows" else "micromamba")
 LOCAL_MAMBA = LOCAL_BIN / ("mamba.cmd" if platform.system() == "Windows" else "mamba")
-EXPECTED_PAPER_SEARCH_CWD = REPO_ROOT / "EXTERNAL" / "paper-search-mcp"
-EXPECTED_PAPER_SEARCH_ENV_FILE = "../../DEPENDENCY/.env"
-EXPECTED_PAPER_SEARCH_ARGS = ["run", "--frozen", "-m", "paper_search_mcp.server"]
-SECRET_PATTERNS = [
-    re.compile(r"sk-[A-Za-z0-9_-]{12,}"),
-    re.compile(r"sk-proj-[A-Za-z0-9_-]{12,}"),
-    re.compile(r"[A-Z0-9_]*(?:API_KEY|TOKEN|SECRET)\s*=\s*['\"][^'\"]{8,}['\"]"),
-]
 def load_yaml_mapping(path: Path) -> dict[str, Any]:
     text = path.read_text(encoding="utf-8")
     try:

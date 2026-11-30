@@ -159,7 +159,7 @@ def main():
     parser.add_argument("operation", choices=("relax", "vib"))
     parser.add_argument("--poscar", required=True)
     parser.add_argument("--workdir", required=True, help="New attempt directory")
-    parser.add_argument("--settings", type=Path, help="Recipe-backed settings JSON, or previous result JSON")
+    parser.add_argument("--settings", type=Path, help="Settings JSON for this run, or a previous result JSON")
     parser.add_argument("--dry-run", action="store_true", help="Validate without loading a model or writing files")
     args = parser.parse_args()
     try:

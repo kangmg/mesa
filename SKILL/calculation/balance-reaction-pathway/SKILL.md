@@ -5,7 +5,7 @@ description: Balance explicit electrochemical CHON pathway states and return res
 
 # Balance reaction pathways
 
-Read `SKILL/calculation/workflow.md`. From this skill directory:
+From this skill directory:
 
 ```python
 from tools.main import run

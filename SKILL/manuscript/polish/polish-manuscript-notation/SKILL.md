@@ -5,7 +5,6 @@ description: Finalize DOCX notation, references, placeholders, equations and SI 
 
 # Finalize DOCX notation, references, placeholders, equations and SI placement in one transaction
 
-Read the root workflow and `SKILL/manuscript/workflow.md` when present.
 Use scripts/polish_manuscript.py --input-docx <input> --output-docx <final> --config <pipeline.json>. It reads one package, applies configured XML transforms in memory, validates each stage and atomically publishes one DOCX. No stage subprocesses, intermediate documents or configuration/report files are created. --report-json optionally saves one combined report. Preserve figure/equation/package integrity and do not rewrite scientific claims. Only move Methods detail already preserved in SI.
 
 ## Execution tools

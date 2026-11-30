@@ -60,6 +60,8 @@ class RuntimeTests(unittest.TestCase):
         import types
         from unittest.mock import patch
         archive = ROOT / "project/mesa_refactor/pre_uma_unification_20261010.tar.gz"
+        if not archive.is_file():
+            self.skipTest("Requires recovery archive")
         with tarfile.open(archive) as bundle:
             source = bundle.extractfile("SKILL/calculation/relax-uma-trajectory/EXTSKILL/uma_relax_traj_runner.py").read()
         old = types.ModuleType("old_uma_runner")
@@ -116,24 +118,6 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(result["status"], "failure")
         self.assertEqual(result["errors"][0]["message"], "test failure")
         self.assertTrue((self.root / "relax/results/uma_relax_traj.json").is_file())
-
-    def test_methods_reads_embedded_settings_without_batch_reports(self):
-        spec = importlib.util.spec_from_file_location("methods", ROOT / "SKILL/manuscript/methods/collect-methods-evidence/scripts/collect_methods_evidence.py")
-        methods = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(methods)
-        result = self.run_calc("relax", {"relaxation": {"steps": 1, "fmax": 1e-12}})
-        minimal = {"sections": [{"section_id": s, "project_details": {}} for s in
-                              ("geometry_optimization", "vibrational_free_energy_corrections")]}
-        methods.attach_runtime_settings(minimal, self.root)
-        self.assertNotIn("actual_runtime_settings", minimal["sections"][0]["project_details"])
-        # Synthetic UMA metadata fixture, not a claim that the injected run used UMA.
-        result["backend"] = "UMA"
-        (self.root / "relax/results/uma_relax_traj.json").write_text(json.dumps(result))
-        methods.attach_runtime_settings(minimal, self.root)
-        groups = minimal["sections"][0]["project_details"]["actual_runtime_settings"]
-        self.assertEqual(groups[0]["execution_status"], "nonconverged")
-        self.assertEqual(groups[0]["settings"]["relaxation"]["fmax"], 1e-12)
-        self.assertEqual(len(groups[0]["sources"]), 1)
 
 
 if __name__ == "__main__":

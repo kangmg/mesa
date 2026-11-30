@@ -1,14 +1,13 @@
 ---
 name: place-adsorbates-with-mjs-lightweight
-description: Place bounded adsorbate candidates on an accepted clean slab using a recipe-specified method.
+description: Place bounded adsorbate candidates on a relaxed clean slab using geometric, weighted-alpha, or AdsorbDiff methods.
 ---
 
-# Place bounded adsorbate candidates on an accepted clean slab using a recipe-specified method
+# Place bounded adsorbate candidates on a relaxed clean slab using geometric, weighted-alpha, or AdsorbDiff methods
 
-Read the root workflow and `SKILL/modeling/workflow.md` when present.
-Default on Linux is geometric top/bridge/threefold enumeration with scripts/lightweight_adsorption_enumerator.py. Use a small chemically diverse candidate set and explicit input structure metadata. Weighted-alpha topology is a distinct Windows method; AdsorbDiff is optional when installed and recipe-authorized. Never label geometric candidates as weighted-alpha evidence. All routes require an accepted relaxed clean slab and record exact source structure and placement settings.
+Default on Linux is geometric top/bridge/threefold enumeration with scripts/lightweight_adsorption_enumerator.py. Use a small chemically diverse candidate set and explicit input structure metadata. Weighted-alpha topology is a distinct Windows method; AdsorbDiff is optional when installed and requested. Never label geometric candidates as weighted-alpha evidence. All routes require a relaxed clean slab and record exact source structure and placement settings.
 
-Choose sites using existing papers or targeted web search before placement.
+Use supplied site choices when available.
 Default maximum: four candidates per slab/adsorbate, not four per site class.
 Pass ranked choices with repeated `--site LABEL:KIND:ENSEMBLE` (for example
 `--site alloy:bridge:Co-Re`). The script picks one representative per requested
@@ -37,11 +36,11 @@ This skill owns the former operations: `place-adsorbates-with-mjs`, `place-adsor
 For AdsorbDiff: prepare POSCAR/tags, select the explicit adsorbate ID/SMILES,
 and generate bounded candidates with `--lmdb-output`. Pass that dataset to
 `sample.py --dataset DIR --checkpoint FILE --config FILE --output NEW_DIR`.
-Use the complete recipe-authorized sampling YAML and a compatible checkpoint;
+Use the supplied sampling YAML and a compatible checkpoint;
 do not infer checkpoint architecture or scientific settings from filenames.
 Sampling records settings and raw trajectories. Read each final frame with ASE
-and pass candidate structures to the common UMA relaxation and diagnosis flow.
+and pass candidate structures to the UMA relaxation and endpoint analysis tools.
 Do not rank unrelaxed diffusion samples by energy or use convergence-blind best
 selection. GemNet post-relaxation and the old controller/workflow CLI are retired;
-a recipe explicitly requiring GemNet needs scientific revision, not silent UMA substitution.
+report explicitly requested GemNet relaxation as unavailable.
 

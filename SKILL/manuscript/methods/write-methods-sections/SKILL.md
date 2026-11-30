@@ -1,20 +1,18 @@
 ---
 name: write-methods-sections
-description: Collect MLIP method evidence and write the Methods section.
+description: Draft manuscript Methods from actual modeling and calculation inputs and outputs.
 ---
 
-# Collect MLIP method evidence and write the Methods section
+# Write the Methods
 
-Read the root workflow and `SKILL/manuscript/workflow.md` when present.
-Collect from the exact recipe execution root with collect_methods_evidence.py, then pass methods_writer_digest.json to scripts/write_methods_sections.py. Save the digest and consumer section JSON; prompt dumps are opt-in and Markdown copies are retired. Keep the fixed model/relaxation/vibration/electrochemical sections. Do not invent settings; omit unsupported method claims. Preserve backend_policy for citation validation.
+Read the available calculation settings, input structures, logs, and analysis
+notes. Describe the models and the methods that were used. Include enough
+detail to interpret the calculations, such as the backend and model or
+functional, boundary conditions, convergence settings, and analysis conventions,
+when recorded and relevant. Mention defaults only where the tool or a run output
+establishes that they applied.
 
-## Execution tools
-
-Collection reads UMA result JSON settings directly; no batch summary is required.
-Actual execution settings override plans for the same sources. Failed/unreviewed
-attempts remain distinct from scientifically accepted evidence.
-
-- `SKILL/manuscript/methods/write-methods-sections/scripts/write_methods_sections.py`
-- `SKILL/manuscript/methods/collect-methods-evidence/scripts/collect_methods_evidence.py`
-
-This skill owns the former operations: `collect-methods-evidence`. Resolve old names through `SKILL/aliases.json`.
+Explain relevant energy references or corrections using the definitions applied
+in the analysis. See [the formalism guide](references/methods_formalism_guide.md)
+for writing examples. Mark essential unavailable details clearly. Write the
+Methods directly in the manuscript or as a separate Markdown section.

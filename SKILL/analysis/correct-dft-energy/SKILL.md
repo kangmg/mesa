@@ -5,7 +5,6 @@ description: Assemble supported OER or NO3RR free-energy corrections from explic
 
 # Assemble supported OER or NO3RR free-energy corrections from explicit calculation evidence
 
-Read the root workflow and `SKILL/analysis/workflow.md` when present.
 Run scripts/run_correct_dft_energy.py with the requested chemistry and exact energy/vibration sources. Preserve units, reference states, stoichiometry, potential/pH conventions and correction provenance. The historical name does not authorize DFT execution. Do not mix MLIP and external DFT energies without a justified explicit comparison. Missing corrections remain missing, never silently zero.
 
 ## Execution tools
