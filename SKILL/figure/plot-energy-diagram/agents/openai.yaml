@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plot Energy Diagram"
+  short_description: "Plot reaction energy profiles."
+  default_prompt: "Use $plot-energy-diagram to create a reaction energy diagram from energies and labels."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Place Adsorbates With MJS"
+  short_description: "Run Windows weighted-alpha P0/P1/P2 site extraction."
+  default_prompt: "Use $place-adsorbates-with-mjs on Windows to extract regular weighted-alpha P0/P1/P2 adsorption sites and produce the audited JSON/CSV/XYZ and N-each report set."

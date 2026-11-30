@@ -1,0 +1,124 @@
+{
+  "description": "Synthetic regression fixture; not research results or correction recommendations.",
+  "conditions": {
+    "temperature_K": 298.15,
+    "pH": 14,
+    "potential_v": 0,
+    "reference_electrode": "RHE"
+  },
+  "reference_policy": {
+    "hno3_molecular_correction_eV": 1.12,
+    "hno3_molecular_correction_provenance": "Synthetic regression constant",
+    "hno3_gas_to_nitrate_plus_proton_standard_eV": -0.392,
+    "acid_cycle_provenance": "Synthetic regression constant",
+    "hno3_correction_evidence_label": "SCREENING ASSUMPTION",
+    "acid_cycle_evidence_label": "SCREENING ASSUMPTION"
+  },
+  "references": {
+    "H2": {
+      "electronic_energy_ev": 0,
+      "evidence_acceptance_state": "accepted",
+      "phase": "gas"
+    },
+    "H2O": {
+      "electronic_energy_ev": 0,
+      "evidence_acceptance_state": "accepted",
+      "phase": "liquid"
+    },
+    "HNO3": {
+      "electronic_energy_ev": 0,
+      "evidence_acceptance_state": "accepted",
+      "phase": "gas"
+    },
+    "NH3": {
+      "electronic_energy_ev": 0,
+      "evidence_acceptance_state": "accepted",
+      "phase": "gas"
+    }
+  },
+  "motifs": [
+    {
+      "motif": "test_site",
+      "states": {
+        "clean": {
+          "electronic_energy_ev": 0,
+          "evidence_acceptance_state": "accepted"
+        },
+        "NO3": {
+          "electronic_energy_ev": 1.0,
+          "evidence_acceptance_state": "accepted",
+          "corrections_ev": {
+            "thermal": 0.141
+          }
+        },
+        "NO3H": {
+          "electronic_energy_ev": 0.8,
+          "evidence_acceptance_state": "accepted"
+        },
+        "NO2": {
+          "electronic_energy_ev": 0.6,
+          "evidence_acceptance_state": "accepted"
+        },
+        "NO2H": {
+          "electronic_energy_ev": 0.3999999999999999,
+          "evidence_acceptance_state": "accepted"
+        },
+        "NO": {
+          "electronic_energy_ev": 0.19999999999999996,
+          "evidence_acceptance_state": "accepted"
+        },
+        "NHO": {
+          "electronic_energy_ev": 0.0,
+          "evidence_acceptance_state": "accepted"
+        },
+        "NH2O": {
+          "electronic_energy_ev": -0.20000000000000018,
+          "evidence_acceptance_state": "accepted"
+        },
+        "NH2OH": {
+          "electronic_energy_ev": -0.40000000000000013,
+          "evidence_acceptance_state": "accepted"
+        },
+        "NH2": {
+          "electronic_energy_ev": -0.6000000000000001,
+          "evidence_acceptance_state": "accepted"
+        },
+        "NH3": {
+          "electronic_energy_ev": -0.8,
+          "evidence_acceptance_state": "accepted"
+        }
+      }
+    }
+  ],
+  "pathways": [
+    {
+      "id": "NHO_path",
+      "state_order": [
+        "NO3",
+        "NO3H",
+        "NO2",
+        "NO2H",
+        "NO",
+        "NHO",
+        "NH2O",
+        "NH2OH",
+        "NH2",
+        "NH3"
+      ]
+    },
+    {
+      "id": "NHO_bypass_path",
+      "state_order": [
+        "NO3",
+        "NO3H",
+        "NO2",
+        "NO2H",
+        "NO",
+        "NH2O",
+        "NH2OH",
+        "NH2",
+        "NH3"
+      ]
+    }
+  ]
+}

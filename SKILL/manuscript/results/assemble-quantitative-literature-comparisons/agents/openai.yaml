@@ -1,0 +1,4 @@
+interface:
+  display_name: "Assemble Evidence Comparisons"
+  short_description: "Match experiments and research prior studies"
+  default_prompt: "Use $assemble-quantitative-literature-comparisons to match present results to the experimental input, web-search prior studies, and assemble an audited manuscript comparison layer."

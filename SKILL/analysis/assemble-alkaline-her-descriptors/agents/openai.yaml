@@ -1,0 +1,4 @@
+interface:
+  display_name: "Assemble Alkaline HER Descriptors"
+  short_description: "Build bounded alkaline HER descriptors"
+  default_prompt: "Use $assemble-alkaline-her-descriptors to assemble bounded alkaline HER free-energy descriptors from relaxed or vibrated endpoint records."

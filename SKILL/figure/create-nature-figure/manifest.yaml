@@ -1,0 +1,34 @@
+name: create-nature-figure
+version: 3.0.0
+description: >
+  Declarative loading manifest for the Python publication-figure workflow.
+  Core scientific-figure contracts and the Python quick-start load for every
+  invocation; detailed references load only when their condition applies.
+
+always_load:
+  - static/core/contract.md
+  - static/core/stance.md
+  - static/fragments/backend/python.md
+
+references:
+  on_demand:
+    - condition: convert a request into a core conclusion, evidence hierarchy, panel map, and review-risk checks
+      path: references/figure-contract.md
+    - condition: before final delivery, revision package, microscopy/blot figure, or journal-specific audit
+      path: references/qa-contract.md
+    - condition: typography, color theory, layout rationale, export policy
+      path: references/design-theory.md
+    - condition: Python PALETTE, helper function signatures, validation rules
+      path: references/api.md
+    - condition: "Python layout patterns: hero panels, legend-only axes, dark image plates, asymmetric layouts"
+      path: references/common-patterns.md
+    - condition: "real Nature page archetypes: schematic-led composites, dark image plates, clinical triptychs, asymmetric hero layouts"
+      path: references/nature-2026-observations.md
+    - condition: writing or auditing figure/table legend text
+      path: references/figure-legend-conventions.md
+    - condition: "end-to-end walkthroughs: bars, trends, heatmaps"
+      path: references/tutorials.md
+    - condition: "radar, 3D sphere, fill_between, scatter patterns"
+      path: references/chart-types.md
+    - condition: bundled figures4papers Python scripts and output previews for concrete pattern adaptation
+      path: references/demos.md

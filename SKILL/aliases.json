@@ -1,0 +1,41 @@
+{
+  "aliases": {
+    "initialize-project": "initialize-mesa",
+    "start-research": "initialize-mesa",
+    "search-papers-with-mcp": "delegate-literature-workflow",
+    "extract-strategy-paper": "extract-data-from-experiment",
+    "extract-general-insights-paper": "extract-data-from-experiment",
+    "select-next-strategy": "generate-strategies",
+    "update-strategies-from-manuscript": "generate-strategies",
+    "plan-recipe-execution": "generate-explicit-calculation-recipe",
+    "manage-execution-unit": "delegate-strategy-execution",
+    "manage-calculation": "delegate-strategy-execution",
+    "manage-procedure": "delegate-strategy-execution",
+    "record-missing-evidence": "delegate-strategy-execution",
+    "place-adsorbates-with-mjs": "place-adsorbates-with-mjs-lightweight",
+    "place-adsorbates-with-adsorbdiff": "place-adsorbates-with-mjs-lightweight",
+    "calculate-uma-vibrational-frequencies": "relax-uma-trajectory",
+    "assemble-oer-energy-corrections": "correct-dft-energy",
+    "assemble-no3rr-energy-corrections": "correct-dft-energy",
+    "construct-energy-diagram": "evaluate-energy-diagram",
+    "plot-sabatier-volcano": "plot-energy-diagram",
+    "collect-methods-evidence": "write-methods-sections",
+    "collect-introduction-evidence": "write-introduction-section",
+    "collect-results-evidence": "write-results-section",
+    "assemble-quantitative-literature-comparisons": "write-results-section",
+    "map-strategy-figures": "realize-strategy-figures",
+    "caption-strategy-figures": "realize-strategy-figures",
+    "resolve-manuscript-placeholders": "polish-manuscript-notation",
+    "polish-manuscript-references": "polish-manuscript-notation",
+    "polish-si-references": "polish-manuscript-notation",
+    "number-manuscript-equations": "polish-manuscript-notation",
+    "move-methods-details-to-si": "polish-manuscript-notation"
+  },
+  "retired": [
+    "propagate-vasp-refinement-closure",
+    "manage-vasp-jobs",
+    "analyze-dband-center",
+    "charge-flow-analyzer",
+    "plot-dos"
+  ]
+}

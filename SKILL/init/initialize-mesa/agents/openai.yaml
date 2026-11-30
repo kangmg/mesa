@@ -1,0 +1,4 @@
+interface:
+  display_name: "Initialize MESA"
+  short_description: "Check MESA repo bootstrap readiness"
+  default_prompt: "Use $initialize-mesa to check this MESA clone for Codex config, API keys, MCP, and runtime readiness."

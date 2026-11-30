@@ -1,0 +1,205 @@
+version: 1
+
+recipes:
+  core:
+    description: CPU/runtime-managed first-install stack; excludes CUDA, UMA, AdsorbDiff, qsub-dependent submission, and checkpoint-managed runtimes.
+    runtimes:
+      - mesa-general
+      - paper-search-mcp
+      - mesa-paper-search
+      - mesa-modeling
+      - mesa-manuscript
+
+runtimes:
+  mesa-general:
+    kind: uv-project
+    description: Lightweight common Python runtime for stdlib OpenAI wrappers, JSON/YAML utilities, and simple deterministic scripts.
+    cwd: DEPENDENCY/general
+    run_prefix: uv run
+    install:
+      - uv sync
+    update:
+      - uv sync --upgrade
+    check_tools:
+      - uv
+      - python
+    smoke:
+      - uv run python -c "import dotenv, requests, yaml; print('mesa-general ok')"
+    env_optional:
+      - OPENAI_API_KEY
+      - OPENAI_MODEL
+
+  mesa-modeling:
+    kind: conda-env
+    description: Structure modeling runtime for slabuilder, ASE, pymatgen, RDKit, Materials Project access, and result analysis.
+    cwd: ENVIRONMENT/build_tools
+    spec: ENVIRONMENT/build_tools/environment.yml
+    run_prefix: mamba run -n modeling
+    install:
+      - mamba env create -f environment.yml
+    update:
+      - mamba env update -f environment.yml --prune
+    check_tools:
+      - mamba
+      - python
+    smoke:
+      - mamba run -n modeling python -c "import ase, pymatgen, rdkit, skimage, slabuilder; print('mesa-modeling ok')"
+    env_optional:
+      - MP_API_KEY
+      - PMG_MAPI_KEY
+
+  mesa-manuscript:
+    kind: conda-env
+    description: Manuscript, figure, document export, Pandoc, and publication plotting runtime.
+    cwd: ENVIRONMENT/manuscript_tools
+    spec: ENVIRONMENT/manuscript_tools/environment.yml
+    run_prefix: mamba run -n mesa-manuscript
+    install:
+      - mamba env create -f environment.yml
+    update:
+      - mamba env update -f environment.yml --prune
+    check_tools:
+      - mamba
+      - python
+      - pandoc
+    smoke:
+      - mamba run -n mesa-manuscript python -c "import numpy, scipy, matplotlib, ase; print('mesa-manuscript ok')"
+
+  mesa-paper-search:
+    kind: uv-project
+    description: Local SearchAgent LangGraph and PaperQA literature workflow runtime.
+    cwd: ENVIRONMENT/paper_search
+    spec: ENVIRONMENT/paper_search/pyproject.toml
+    lock: ENVIRONMENT/paper_search/uv.lock
+    run_prefix: uv run --frozen
+    install:
+      - uv sync --frozen --extra mcp --extra local-embeddings
+    update:
+      - uv sync --extra mcp --extra local-embeddings
+    check_tools:
+      - uv
+      - python
+    smoke:
+      - uv run --frozen python -c "import paper_search, langgraph; print('mesa-paper-search ok')"
+    env_optional:
+      - PAPER_SEARCH_EMAIL
+      - PAPER_SEARCH_PROVIDER
+      - PAPER_SEARCH_MODEL
+      - OPENAI_API_KEY
+      - OPENAI_BASE_URL
+      - OPENAI_EMBEDDING_KEY
+      - ANTHROPIC_API_KEY
+      - SEMANTIC_SCHOLAR_API_KEY
+      - ELSEVIER_API_KEY
+      - ELSEVIER_INSTTOKEN
+      - PAPER_SEARCH_GROBID_URL
+      - PAPER_SEARCH_GROBID_START_CMD
+      - PAPER_SEARCH_OPENDATALOADER_CMD
+
+  paper-search-mcp:
+    kind: uv-project
+    description: External paper-search MCP server/client runtime, kept separate from mesa-paper-search to avoid command and dependency collisions.
+    cwd: EXTERNAL/paper-search-mcp
+    spec: EXTERNAL/paper-search-mcp/pyproject.toml
+    lock: EXTERNAL/paper-search-mcp/uv.lock
+    run_prefix: uv run
+    install:
+      - uv sync --frozen
+    update:
+      - uv sync
+    check_tools:
+      - uv
+      - python
+    smoke:
+      - uv run python -c "import paper_search_mcp; print('paper-search-mcp ok')"
+    env_optional:
+      - PAPER_SEARCH_MCP_UNPAYWALL_EMAIL
+      - PAPER_SEARCH_MCP_CORE_API_KEY
+      - PAPER_SEARCH_MCP_SEMANTIC_SCHOLAR_API_KEY
+      - PAPER_SEARCH_MCP_GOOGLE_SCHOLAR_PROXY_URL
+      - PAPER_SEARCH_MCP_DOAJ_API_KEY
+      - PAPER_SEARCH_MCP_ZENODO_ACCESS_TOKEN
+      - PAPER_SEARCH_MCP_OPENAIRE_API_KEY
+      - PAPER_SEARCH_MCP_CITESEERX_API_KEY
+      - PAPER_SEARCH_MCP_IEEE_API_KEY
+      - PAPER_SEARCH_MCP_ACM_API_KEY
+
+  mesa-uma:
+    kind: external-manual
+    description: FAIRChem/UMA runtime for MLIP single-point, relaxation trajectory, and finite-displacement vibration tasks.
+    cwd: DEPENDENCY/uma
+    spec: DEPENDENCY/uma/runtime.md
+    environment_spec: ENVIRONMENT/fairchem/environment.yml
+    run_prefix: mamba run -n fairchem
+    install:
+      - See DEPENDENCY/uma/runtime.md
+    check_tools:
+      - mamba
+    smoke:
+      - mamba run -n fairchem python -c "import ase; from fairchem.core import FAIRChemCalculator, pretrained_mlip; print('mesa-uma ok')"
+    env_optional:
+      - HF_TOKEN
+      - HF_HOME
+      - MESA_UMA_DEVICE
+      - CUDA_VISIBLE_DEVICES
+
+  mesa-adsorbdiff:
+    kind: external-manual
+    description: Optional AdsorbDiff candidate placement and diffusion sampling; relaxation belongs to UMA.
+    cwd: DEPENDENCY/adsorbdiff
+    spec: DEPENDENCY/adsorbdiff/runtime.md
+    run_prefix: python
+    install:
+      - See DEPENDENCY/adsorbdiff/runtime.md
+    check_tools:
+      - python
+    smoke:
+      - python -c "import ase, lmdb, torch, yaml; print('mesa-adsorbdiff ok')"
+    env_optional:
+      - HF_TOKEN
+      - HF_HOME
+      - CUDA_VISIBLE_DEVICES
+
+  no-runtime:
+    kind: instruction-only
+    description: Text-only or orchestration skills that do not own a Python runtime.
+    run_prefix: none
+    install:
+      - No runtime install required.
+
+skills:
+  import-bulk-structure: mesa-modeling
+  correct-dft-energy: mesa-modeling
+  paper-downloader: mesa-general
+  delegate-literature-workflow: no-runtime
+  delegate-strategy-execution: mesa-general
+  extract-data-from-experiment: mesa-general
+  generate-strategies: mesa-general
+  classify-strategy-outcome: mesa-general
+  generate-explicit-calculation-recipe: mesa-general
+  balance-reaction-pathway: mesa-general
+  evaluate-energy-diagram: mesa-general
+  assemble-alkaline-her-descriptors: mesa-general
+  build-slab-models: mesa-modeling
+  build-gas-phase-models: mesa-modeling
+  analyze-relaxation-results: mesa-modeling
+  place-adsorbates-with-mjs-lightweight: mesa-modeling
+  propose-surface-models-from-literature: mesa-paper-search
+  relax-uma-trajectory: mesa-uma
+  plot-energy-diagram: mesa-manuscript
+  render-adsorbate-structure-grid: mesa-modeling
+  create-nature-figure: mesa-manuscript
+  realize-strategy-figures: mesa-manuscript
+  insert-strategy-figures-into-docx: mesa-manuscript
+  write-methods-sections: mesa-manuscript
+  write-results-section: mesa-manuscript
+  write-introduction-section: mesa-manuscript
+  extract-citation-sources: mesa-manuscript
+  select-citations: mesa-manuscript
+  insert-citations: mesa-manuscript
+  insert-section-into-docx: mesa-manuscript
+  write-title-abstract-keywords-conclusion: mesa-manuscript
+  write-supporting-information: mesa-manuscript
+  polish-manuscript-notation: mesa-manuscript
+  nature-reviewer: no-runtime
+  initialize-mesa: no-runtime

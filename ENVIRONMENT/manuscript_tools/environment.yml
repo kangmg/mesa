@@ -1,0 +1,23 @@
+name: mesa-manuscript
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - pip
+  - "numpy>=2.0,<2.3"
+  - scipy
+  - matplotlib
+  - pillow
+  - ase
+  - pandoc
+  - "greenlet>=3.2,<3.3"
+  - pyzmq
+  - jupyter
+  - ipywidgets
+  - rich
+  - typer
+  - pip:
+      - pyzmq<27
+      - chemdiagrams>=0.2.0

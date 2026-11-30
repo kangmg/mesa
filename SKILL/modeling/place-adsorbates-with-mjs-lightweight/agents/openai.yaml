@@ -1,0 +1,4 @@
+interface:
+  display_name: "Place Adsorbates With MJS Lightweight"
+  short_description: "Generate bounded geometric adsorption candidates on Linux."
+  default_prompt: "Use $place-adsorbates-with-mjs-lightweight on Linux to generate deterministic bounded geometric top, bridge, and threefold adsorbate candidates from accepted relaxed slabs, without claiming MJS equivalence."

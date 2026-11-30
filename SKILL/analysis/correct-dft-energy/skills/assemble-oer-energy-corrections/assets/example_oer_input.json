@@ -1,0 +1,48 @@
+{
+  "description": "Synthetic regression fixture; not research results.",
+  "conditions": {
+    "temperature_K": 298.15,
+    "pH": 0,
+    "potential_v": 0,
+    "reference_electrode": "RHE"
+  },
+  "reference_policy": {
+    "o2_cycle_free_energy_eV": 4.92,
+    "o2_cycle_provenance": "Synthetic test cycle"
+  },
+  "references": {
+    "H2": {
+      "electronic_energy_ev": 0,
+      "evidence_acceptance_state": "accepted",
+      "phase": "gas"
+    },
+    "H2O": {
+      "electronic_energy_ev": 0,
+      "evidence_acceptance_state": "accepted",
+      "phase": "liquid"
+    }
+  },
+  "motifs": [
+    {
+      "motif": "balanced_site",
+      "states": {
+        "clean": {
+          "electronic_energy_ev": 0,
+          "evidence_acceptance_state": "accepted"
+        },
+        "OH": {
+          "electronic_energy_ev": 1.25,
+          "evidence_acceptance_state": "accepted"
+        },
+        "O": {
+          "electronic_energy_ev": 2.48,
+          "evidence_acceptance_state": "accepted"
+        },
+        "OOH": {
+          "electronic_energy_ev": 3.71,
+          "evidence_acceptance_state": "accepted"
+        }
+      }
+    }
+  ]
+}
