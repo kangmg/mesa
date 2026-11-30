@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="1120" viewBox="0 0 730 1120" role="img" aria-labelledby="title description">
+  <title id="title">MESA Lightweight ablation repository tree</title>
+  <desc id="description">Selected paths show where lightweight ablation deletes, modifies, retains, or adds files. A directory with mixed changes is marked modified.</desc>
+  <style>
+    .background { fill: #ffffff; stroke: #d0d7de; }
+    .neutral { fill: #424a53; }
+    .deleted { fill: #a32138; }
+    .modified { fill: #124fb9; }
+    .retained { fill: #16643d; }
+    .added { fill: #6632a1; }
+    text { font: 14px "DejaVu Sans Mono", Consolas, monospace; }
+    .heading { font: bold 17px system-ui, sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #0d1117; stroke: #30363d; }
+      .neutral { fill: #b1bac4; }
+      .deleted { fill: #ff8793; }
+      .modified { fill: #8bbcff; }
+      .retained { fill: #7ee2a8; }
+      .added { fill: #d2a8ff; }
+    }
+  </style>
+  <rect class="background" x="0.5" y="0.5" width="729" height="1119" rx="8"/>
+  <text x="22" y="30" class="heading neutral">Selected paths in the lightweight ablation</text>
+  <text x="22" y="55" class="deleted">[−] Deleted</text>
+  <text x="162" y="55" class="modified">[~] Modified</text>
+  <text x="302" y="55" class="retained">[=] Retained</text>
+  <text x="442" y="55" class="added">[+] Added</text>
+  <g class="neutral" xml:space="preserve">
+    <text x="22" y="82">.</text>
+    <text x="22" y="104">├── <tspan class="modified">[~] AGENTS.md</tspan></text>
+    <text x="22" y="126">├── <tspan class="modified">[~] README.md</tspan></text>
+    <text x="22" y="148">├── <tspan class="deleted">[−] workflow.md</tspan></text>
+    <text x="22" y="170">├── <tspan class="added">[+] ablation_diagram.md</tspan></text>
+    <text x="22" y="192">├── <tspan class="added">[+] alternative_prompt.md</tspan></text>
+    <text x="22" y="214">├── <tspan class="modified">[~] assets/</tspan></text>
+    <text x="22" y="236">│   ├── <tspan class="deleted">[−] mesa-hero.png</tspan></text>
+    <text x="22" y="258">│   └── <tspan class="added">[+] ablation-tree.svg</tspan></text>
+    <text x="22" y="280">├── <tspan class="modified">[~] DEPENDENCY/</tspan></text>
+    <text x="22" y="302">│   ├── <tspan class="modified">[~] runtimes.yaml</tspan></text>
+    <text x="22" y="324">│   └── <tspan class="modified">[~] tools/mesa_env_support/</tspan></text>
+    <text x="22" y="346">├── <tspan class="modified">[~] ENVIRONMENT/</tspan></text>
+    <text x="22" y="368">│   ├── <tspan class="deleted">[−] paper_search/</tspan></text>
+    <text x="22" y="390">│   ├── <tspan class="retained">[=] build_tools/</tspan></text>
+    <text x="22" y="412">│   ├── <tspan class="retained">[=] fairchem/</tspan></text>
+    <text x="22" y="434">│   └── <tspan class="retained">[=] manuscript_tools/</tspan></text>
+    <text x="22" y="456">├── <tspan class="deleted">[−] EXTERNAL/paper-search-mcp/</tspan></text>
+    <text x="22" y="478">├── <tspan class="modified">[~] SKILL/</tspan></text>
+    <text x="22" y="500">│   ├── <tspan class="deleted">[−] literature/</tspan></text>
+    <text x="22" y="522">│   ├── <tspan class="deleted">[−] strategy/</tspan></text>
+    <text x="22" y="544">│   ├── <tspan class="deleted">[−] orchestration/</tspan></text>
+    <text x="22" y="566">│   ├── <tspan class="modified">[~] init/</tspan></text>
+    <text x="22" y="588">│   │   └── <tspan class="modified">[~] initialize-mesa/</tspan></text>
+    <text x="22" y="610">│   ├── <tspan class="modified">[~] modeling/</tspan></text>
+    <text x="22" y="632">│   │   ├── <tspan class="deleted">[−] propose-surface-models-from-literature/</tspan></text>
+    <text x="22" y="654">│   │   └── <tspan class="modified">[~] place-adsorbates-with-mjs-lightweight/</tspan></text>
+    <text x="22" y="676">│   ├── <tspan class="modified">[~] calculation/</tspan></text>
+    <text x="22" y="698">│   │   ├── <tspan class="modified">[~] relax-uma-trajectory/</tspan></text>
+    <text x="22" y="720">│   │   └── <tspan class="modified">[~] analyze-relaxation-results/</tspan></text>
+    <text x="22" y="742">│   │       ├── <tspan class="modified">[~] SKILL.md</tspan></text>
+    <text x="22" y="764">│   │       └── <tspan class="deleted">[−] scripts/gate_calculation_evidence.py</tspan></text>
+    <text x="22" y="786">│   ├── <tspan class="modified">[~] analysis/</tspan></text>
+    <text x="22" y="808">│   │   ├── <tspan class="modified">[~] evaluate-energy-diagram/</tspan></text>
+    <text x="22" y="830">│   │   └── <tspan class="modified">[~] correct-dft-energy/</tspan></text>
+    <text x="22" y="852">│   ├── <tspan class="modified">[~] figure/</tspan></text>
+    <text x="22" y="874">│   │   └── <tspan class="modified">[~] plot-energy-diagram/</tspan></text>
+    <text x="22" y="896">│   └── <tspan class="modified">[~] manuscript/</tspan></text>
+    <text x="22" y="918">│       ├── <tspan class="deleted">[−] figure/</tspan></text>
+    <text x="22" y="940">│       ├── <tspan class="modified">[~] general/</tspan></text>
+    <text x="22" y="962">│       │   ├── <tspan class="deleted">[−] select-citations/</tspan></text>
+    <text x="22" y="984">│       │   └── <tspan class="modified">[~] insert-section-into-docx/</tspan></text>
+    <text x="22" y="1006">│       ├── <tspan class="modified">[~] methods/</tspan></text>
+    <text x="22" y="1028">│       │   ├── <tspan class="deleted">[−] collect-methods-evidence/</tspan></text>
+    <text x="22" y="1050">│       │   └── <tspan class="modified">[~] write-methods-sections/</tspan></text>
+    <text x="22" y="1072">│       └── <tspan class="modified">[~] polish/</tspan></text>
+    <text x="22" y="1094">└── <tspan class="modified">[~] tests/</tspan></text>
+  </g>
+</svg>

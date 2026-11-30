@@ -1,11 +1,13 @@
 ---
 name: evaluate-energy-diagram
-description: Construct and evaluate reaction-energy profiles with explicit references and evidence boundaries.
+description: Evaluate reaction-energy tables from CSV or dictionary input with explicit references and evidence boundaries.
 ---
 
-# Construct and evaluate reaction-energy profiles with explicit references and evidence boundaries
+# Evaluate reaction-energy tables from CSV or dictionary input with explicit references and evidence boundaries
 
-Use the construction engine only when its data model matches the reaction; evaluate supplied energy tables with the evaluator. Preserve balanced stoichiometry, units, reference states, and correction provenance. Reject incompatible conventions. Electronic-energy and free-energy profiles are different quantities. Thermodynamic ranking does not establish kinetics.
+Evaluate supplied reaction-coordinate energies. Preserve balanced stoichiometry,
+units, reference states, and correction provenance. Use a consistent energy
+convention across the input table. Report rankings as thermodynamic results.
 
 ## Execution tools
 
@@ -15,9 +17,15 @@ or `report_path` to request a file. Unresolved-ranking plot handoffs target the
 volcano operation of `plot-energy-diagram`; a plot does not resolve missing
 scientific evidence or turn thermodynamic ranking into kinetics.
 
-- `SKILL/analysis/evaluate-energy-diagram/MYSKILL/reaction_energy_evaluation.py`
+From this skill directory, pass an input JSON with `csv_path`, `csv_text`,
+or dictionary energy data:
+
+```bash
+python MYSKILL/reaction_energy_evaluation.py --input energies.json --output evaluation.json
+```
 
 Supply experimental context as optional structured input. Compare numerical
 results only when quantities, units, conditions and evidence are compatible.
 
-This skill owns the former operations: `construct-energy-diagram`. Resolve old names through `SKILL/aliases.json`.
+The legacy name `construct-energy-diagram` resolves to this evaluator through
+`SKILL/aliases.json`.
