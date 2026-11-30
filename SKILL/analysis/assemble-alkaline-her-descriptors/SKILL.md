@@ -3,7 +3,7 @@ name: assemble-alkaline-her-descriptors
 description: Compute bounded alkaline HER thermodynamic descriptors and rankings from corrected endpoint free energies.
 ---
 
-Read `SKILL/analysis/workflow.md`. Run
+Run
 `scripts/compute_alkaline_her_descriptors.py --input energies.json --outdir free_energy`.
 Input schema: `references/input-schema.md`; accepts motifs+references or
 free_energy_records. Require clean, H2O, OH, H, H_OH and H2 surface states,

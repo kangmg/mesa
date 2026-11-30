@@ -3,7 +3,7 @@ name: render-adsorbate-structure-grid
 description: Render validated slab/adsorbate structures as cropped images or labeled table grids using ASE and matplotlib.
 ---
 
-Read `SKILL/figure/workflow.md`. This renders existing structures; it neither
+This renders existing structures; it neither
 optimizes them nor establishes convergence. Use an environment with ASE,
 numpy, matplotlib and Pillow.
 

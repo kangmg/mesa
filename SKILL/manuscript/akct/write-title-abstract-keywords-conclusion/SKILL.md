@@ -3,8 +3,8 @@ name: write-title-abstract-keywords-conclusion
 description: Draft title, abstract, keywords and conclusion from an assembled manuscript without adding new claims.
 ---
 
-Read `SKILL/manuscript/workflow.md`. Run
-`scripts/write_abstract_keywords_conclusion.py --manuscript-docx FILE --strategy-id S1`
+Run
+`scripts/write_abstract_keywords_conclusion.py --manuscript-docx FILE`
 after the body, Methods and captions exist. It extracts DOCX context and writes
 one title_abstract_keywords_conclusion_text.json with section_bundle; insert
 the bundle in one pass using insert-section-into-docx.

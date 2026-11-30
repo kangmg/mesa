@@ -3,8 +3,7 @@ name: analyze-relaxation-results
 description: Diagnose existing MLIP relaxation convergence and endpoint anomalies; retain numerical evidence and bounded retry decisions.
 ---
 
-Read `SKILL/calculation/workflow.md` and
-`references/result-analyzer-policy.md` before editing or interpreting nontrivial cases.
+Read `references/result-analyzer-policy.md` before editing or interpreting nontrivial cases.
 
 Run `scripts/analyze_relaxation_result.py --input RUN_OR_TRAJECTORY --outdir DIR`.
 The only default output is analysis_summary.json: convergence, geometry warnings,
@@ -23,12 +22,6 @@ geometry_review.json or another per-endpoint review sidecar. Reviews contain a
 verdict and reason and can only worsen numerical acceptance. Old file inputs work.
 No implicit reuse of an old visual_review.json. Inspect suspect structures using
 the original trajectory; no duplicate selected-frame file is required.
-
-Optional batch aggregation:
-`scripts/gate_calculation_evidence.py --analysis-root DIR --outdir DIR`.
-It retains one evidence_readiness_summary.json with records and warning classes.
-A completed visual review is required only with --require-visual.
-Existing E/C/P consumers may read endpoint summaries directly.
 
 For a clean max-step failure, use `scripts/decide_relaxation_revision.py` with
 --summary, --config (UMA result JSON), --restart-poscar and --retry-dir.

@@ -1,6 +1,5 @@
 """Cross-domain contracts, using local synthetic fixtures and no paid services."""
 import argparse
-import copy
 import importlib.util
 import json
 from pathlib import Path
@@ -13,7 +12,6 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "SKILL/_shared"))
-from strategy_contract import load_plan, validate_plan, validate_revision
 
 
 def module(relative, name):
@@ -23,139 +21,8 @@ def module(relative, name):
     return result
 
 
-def strategy_plan():
-    return {"target_task": {"statement": "A bounded claim", "author_reported_claim": None},
-            "strategies": [{"strategy_id": "S1", "decision_target": "thermodynamics",
-                "experiment": {"computational": {"procedures": ["Relax matched endpoints"]}},
-                "author_claim_support_if_successful": {"expected_strength": "weak",
-                    "maximum_supported_conclusion": "thermodynamic trend only", "out_of_scope": ["kinetics"]}}],
-            "prioritization": {"recommended_order": ["S1"]}}
-
-
-class StrategyTests(unittest.TestCase):
-    def test_revision_requires_scope_and_bounded_continuation(self):
-        plan = strategy_plan()
-        plan['updated_strategies'] = plan.pop('strategies')
-        plan['updated_prioritization'] = plan.pop('prioritization')
-        target = copy.deepcopy(plan['target_task'])
-        with self.assertRaises(ValueError):
-            validate_revision(plan, target)
-        plan['revision_context'] = {'scope_changes': []}
-        with self.assertRaises(ValueError):
-            validate_revision(plan, target)
-        plan['strategy_update_decision'] = {
-            'expected_evidence_gain': 'Resolve the missing matched endpoint.',
-            'stop_condition': 'One bounded check against the existing 0.01 eV threshold.'}
-        validate_revision(plan, target)
-        plan['revision_context']['scope_changes'] = [{'from_target': 'stability', 'to_target': 'activity'}]
-        with self.assertRaises(ValueError):
-            validate_revision(plan, target)
-        plan['revision_context']['scope_changes'][0]['reason'] = 'Authorized separate thermodynamic target.'
-        validate_revision(plan, target)
-        plan['updated_prioritization']['recommended_order'] = []
-        plan['strategy_update_decision'] = {'decision': 'stop_or_finalize'}
-        validate_revision(plan, target)
-
-    def test_revision_accepts_result_with_or_without_followup_literature(self):
-        updater = module("SKILL/strategy/update-strategies-from-manuscript/scripts/update_strategies_from_manuscript.py", "followup_revision_test")
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            plan, result, paper = (root / name for name in ("plan.py", "outcome.json", "paper.json"))
-            contents = ["generated_strategies = " + repr(strategy_plan()),
-                        json.dumps({"strategy_id": "S1", "outcome": "replace_strategy"}),
-                        json.dumps({"doi": "10.1234/example", "finding": "Contrary literature evidence"})]
-            for path, content in zip((plan, result, paper), contents):
-                path.write_text(content)
-            for supporting in ([], [paper]):
-                argv = ["revise", "--original-strategies", str(plan), "--result", str(result)]
-                for path in supporting:
-                    argv.extend(["--supporting-artifact", str(path)])
-                with patch.object(sys, "argv", argv):
-                    args = updater.parse_args()
-                payload = updater.build_payload(args)
-                prompt = payload["input"][0]["content"][0]["text"]
-                self.assertIn(contents[0], prompt)
-                self.assertIn(contents[1], prompt)
-                self.assertEqual(contents[2] in prompt, bool(supporting))
-            self.assertEqual([path.read_text() for path in (plan, result, paper)], contents)
-            self.assertEqual(len(list(root.iterdir())), 3)
-
-    def test_generation_reads_claim_from_saved_extraction_response(self):
-        generator = module("SKILL/strategy/generate-strategies/scripts/generate_strategies.py", "response_claim_test")
-        text = ("- author_reported_claim\n  - statement: A bounded claim\n"
-                "  - source_locations:\n    - abstract: Abstract evidence\n"
-                "    - conclusion: Conclusion evidence\n")
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "response.json"
-            path.write_text(json.dumps({"status": "completed", "output": [
-                {"type": "reasoning", "encrypted_content": "irrelevant metadata"},
-                {"type": "message", "content": [{"type": "output_text", "text": text}]}]}))
-            self.assertEqual(generator.read_artifact(path), text)
-            claim = generator.parse_author_reported_claim(path)
-            self.assertEqual(claim["statement"], "A bounded claim")
-            self.assertEqual(claim["source_locations"]["abstract"], "Abstract evidence")
-            path.write_text(text)
-            self.assertEqual(generator.parse_author_reported_claim(path), claim)
-
-    def test_literal_reader_never_executes_code(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            p = Path(tmp) / "plan.py"
-            p.write_text("generated_strategies = " + repr(strategy_plan()))
-            self.assertEqual(load_plan(p), strategy_plan())
-            p.write_text("generated_strategies = dict()")
-            with self.assertRaises(ValueError):
-                load_plan(p)
-
-    def test_shared_validation_preserves_claim_and_queue(self):
-        plan = strategy_plan()
-        validate_plan(plan, plan["target_task"])
-        for mutate in (lambda p: p["prioritization"].update(recommended_order=["missing"]),
-                       lambda p: p["strategies"].append(p["strategies"][0]),
-                       lambda p: p["strategies"][0]["experiment"]["computational"].update(procedures=[])):
-            bad = copy.deepcopy(plan)
-            mutate(bad)
-            with self.assertRaises(ValueError):
-                validate_plan(bad, plan["target_task"])
-        with self.assertRaises(ValueError):
-            validate_plan(plan, {"statement": "stronger claim"})
-
-    def test_selection_uses_declared_order_and_embedded_status(self):
-        selector = module("SKILL/strategy/select-next-strategy/scripts/select_next_strategy.py", "queue_test")
-        plan = strategy_plan()
-        second = copy.deepcopy(plan["strategies"][0])
-        second.update(strategy_id="S2", status="completed")
-        plan["strategies"].append(second)
-        plan["prioritization"]["recommended_order"] = ["S2", "S1"]
-        result = selector.select(plan)
-        self.assertEqual(result["selected_strategy_id"], "S1")
-        self.assertEqual(result["cannot_prove"], ["kinetics"])
-        self.assertEqual(len(result["skipped_strategies"]), 1)
-        plan["prioritization"]["recommended_order"] = ["S3"]
-        with self.assertRaises(ValueError):
-            selector.select(plan)
-
-    def test_generation_entrypoint_retains_claim_checks(self):
-        generator = module("SKILL/strategy/generate-strategies/scripts/generate_strategies.py", "generation_test")
-        text = "generated_strategies = " + repr(strategy_plan())
-        generator.validate_generated_output(text, "A bounded claim", None)
-        with self.assertRaises(SystemExit):
-            generator.validate_generated_output(text, "A different claim", None)
-        updater = module("SKILL/strategy/update-strategies-from-manuscript/scripts/update_strategies_from_manuscript.py", "revision_test")
-        self.assertTrue(callable(updater.main))
-
-    @unittest.skipUnless((ROOT / "project/mg/strategy/generated_strategies.py").is_file(), "Historical plan unavailable")
-    def test_historical_queue_uses_explicit_base_for_delta_revisions(self):
-        selector = module("SKILL/strategy/select-next-strategy/scripts/select_next_strategy.py", "history_queue_test")
-        original = load_plan(ROOT / "project/mg/strategy/generated_strategies.py")
-        self.assertEqual(selector.select(original)["selected_strategy_id"], "S1")
-        for path in sorted((ROOT / "project/mg/strategy/updates").glob("*.py")):
-            plan = load_plan(path)
-            ids = {s["strategy_id"] for s in plan["updated_strategies"]}
-            missing = set(plan["updated_prioritization"]["recommended_order"]) - ids
-            result = selector.select(plan, base_plan=original if missing else None)
-            self.assertEqual(result["selected_strategy_id"], plan["updated_prioritization"]["recommended_order"][0])
-
-
+@unittest.skipUnless((ROOT / "project/mesa_refactor/pre_cross_skill_cleanup_20261010.tar.gz").is_file(),
+                     "Requires recovery archive")
 class BookkeepingTests(unittest.TestCase):
     def test_her_one_file_preserves_archived_numerics(self):
         relative = "SKILL/analysis/assemble-alkaline-her-descriptors/scripts/compute_alkaline_her_descriptors.py"

@@ -3,8 +3,8 @@ name: write-supporting-information
 description: Build one inserter-ready Supporting Information bundle from existing manuscript details and SI figure captions.
 ---
 
-Read `SKILL/manuscript/workflow.md`. Run
-`scripts/write_supporting_information.py --manuscript-docx FILE --strategy-id S1`.
+Run
+`scripts/write_supporting_information.py --manuscript-docx FILE`.
 It reads existing SI captions and calculation-detail paragraphs; it does not run
 calculations or invent parameters. Missing material stays visibly absent.
 

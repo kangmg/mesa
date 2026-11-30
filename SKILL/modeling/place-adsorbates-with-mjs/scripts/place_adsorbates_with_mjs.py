@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract recipe-authorized weighted-alpha sites into one JSON artifact."""
+"""Extract weighted-alpha sites into one JSON artifact."""
 
 from __future__ import annotations
 

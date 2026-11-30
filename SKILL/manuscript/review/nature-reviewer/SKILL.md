@@ -3,7 +3,7 @@ name: nature-reviewer
 description: Give a bounded Nature-style pre-submission critique of supplied manuscript evidence, not an author rebuttal.
 ---
 
-Read `SKILL/manuscript/workflow.md`. Review only supplied manuscript facts and
+Review only supplied manuscript facts and
 the local [editorial source](<references/editorial criteria and processes.md>),
 which must be read before reviewing; do not invent private review history.
 For partial manuscripts, state the assessment boundary and missing material.

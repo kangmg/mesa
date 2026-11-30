@@ -24,7 +24,6 @@ def cmd_bootstrap(args: argparse.Namespace) -> int:
     status = max(status, check_platform())
     status = max(status, check_bootstrap_tools())
     status = max(status, check_secret_readiness())
-    status = max(status, check_project_codex_config())
     status = max(status, check_conda_manager(args.install_mamba))
 
     if args.install_core:

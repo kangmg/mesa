@@ -1,4 +1,0 @@
-interface:
-  display_name: "Delegate Strategy Execution"
-  short_description: "Dispatch independent MLIP units in parallel"
-  default_prompt: "Use $delegate-strategy-execution to maximize resource-bounded parallel E work with unique ownership and parent-only C/P aggregation."

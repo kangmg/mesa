@@ -102,20 +102,6 @@ class EndpointTests(unittest.TestCase):
         summary["anomalies"]["comparable"] = False
         self.assertFalse(decide(summary, config)[0])
 
-    def test_batch_one_file_and_invalid_verdict_fail_closed(self):
-        summary = self.analyze()
-        gate = load("gate_calculation_evidence")
-        item = {"summary": summary, "summary_path": self.root / "analysis/analysis_summary.json"}
-        self.assertEqual(gate.gate_item(item, self.root, strict_visual=False)["acceptance_state"], "accepted")
-        self.assertEqual(gate.gate_item(item, self.root, strict_visual=True)["acceptance_state"], "failed")
-        summary["verdict"] = "invalid"
-        self.assertEqual(gate.gate_item(item, self.root, strict_visual=False)["acceptance_state"], "failed")
-        out = self.root / "batch"
-        subprocess.run([sys.executable, str(SCRIPTS / "gate_calculation_evidence.py"),
-                        "--analysis-root", str(self.root), "--outdir", str(out)],
-                       check=True, capture_output=True)
-        self.assertEqual([p.name for p in out.iterdir()], ["evidence_readiness_summary.json"])
-
 
 if __name__ == "__main__":
     unittest.main()

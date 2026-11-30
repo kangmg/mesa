@@ -3,7 +3,7 @@ name: insert-section-into-docx
 description: Insert validated section JSON or bundles into DOCX placeholders while preserving figures, citations and Word equations.
 ---
 
-Read `SKILL/manuscript/workflow.md`. Run
+Run
 `scripts/insert_section_docx.py --template FILE --section-json SECTIONS --output NEW.docx`.
 Input contract: `references/section_json_schema.md`. A section_bundle is inserted
 in memory and saved once. Each target must be unique and occur exactly once;
